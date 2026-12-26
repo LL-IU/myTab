@@ -80,6 +80,28 @@
     // 普通网页返回 false，保留 JSONP 方案。
     const isExtension = () => typeof chrome !== 'undefined' && !!chrome.runtime && !!chrome.runtime.id;
 
+    // 浮层视口避让（类似系统右键菜单）：把菜单摆在页面坐标 (x, y) 处；
+    // 右侧或下方放不下时翻到光标左侧 / 上方，仍超出就夹回视口内（保留 8px 边距）。
+    // 调用后菜单即为显示状态（display:block），再由调用方聚焦输入框等。
+    function placeMenu(el, x, y) {
+        const GAP = 8;
+        el.style.display = 'block';
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        const leftEdge = window.scrollX + GAP;
+        const topEdge = window.scrollY + GAP;
+        const rightEdge = window.scrollX + window.innerWidth - GAP;
+        const bottomEdge = window.scrollY + window.innerHeight - GAP;
+        let left = x;
+        let top = y;
+        if (left + w > rightEdge) left = x - w;   // 右侧放不下 → 翻到光标左边
+        if (top + h > bottomEdge) top = y - h;    // 下方放不下 → 翻到光标上方
+        if (left < leftEdge) left = leftEdge;
+        if (top < topEdge) top = topEdge;
+        el.style.left = left + 'px';
+        el.style.top = top + 'px';
+    }
+
     /* ================= 导出 ================= */
     NS.ui = ui;
     NS.keytype = keytype;
@@ -87,4 +109,5 @@
     NS.EDIT_INPUTS = EDIT_INPUTS;
     NS.padZero = padZero;
     NS.isExtension = isExtension;
+    NS.placeMenu = placeMenu;
 })(window.MyTab = window.MyTab || {});

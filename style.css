@@ -395,10 +395,15 @@ button {
     position: absolute;
     display: none;
     width: 320px;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
     padding: 14px;
     border-radius: var(--r-md);
     list-style: none;
     z-index: 30;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
 .myul-title {
@@ -513,6 +518,14 @@ button {
     z-index: 30;
 }
 
+/* 窗口太矮时菜单自身可滚动；打开「使用方法」子面板时不管（避免把它裁掉） */
+#bgChangeMenu:not(:has(#bgHelpBox:not([hidden]))) {
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
 .bgCaption {
     padding: 6px 10px 2px;
     font-size: 11px;
@@ -612,10 +625,28 @@ button {
     position: absolute;
     display: none;
     min-width: 132px;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
     padding: 6px;
     border-radius: var(--r-md);
     z-index: 30;
     user-select: none;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+/* 滚动时的细滚动条（与深色浮层统一） */
+:is(.myul, #engineMenu, #bgChangeMenu)::-webkit-scrollbar {
+    width: 6px;
+}
+
+:is(.myul, #engineMenu, #bgChangeMenu)::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+:is(.myul, #engineMenu, #bgChangeMenu)::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
 }
 
 .engineOption {

@@ -93,9 +93,7 @@
         NS.closeAllMenus(); // 打开引擎菜单前关闭其他浮层
         const rect = ui.engineBtn.getBoundingClientRect();
         renderEngineMenu();
-        ui.engineMenu.style.display = 'block';
-        ui.engineMenu.style.left = rect.left + 'px';
-        ui.engineMenu.style.top = (rect.bottom + 4) + 'px';
+        NS.placeMenu(ui.engineMenu, rect.left + window.scrollX, rect.bottom + window.scrollY + 4); // 自动避让视口
     });
 
     // 键盘可达性：Enter / 空格 触发引擎按钮

@@ -134,9 +134,7 @@
         NS.closeAllMenus(); // 打开编辑菜单前关闭其他浮层
         currentKey = kt;
         prefillMenu(kt);
-        ui.myul.style.display = 'block';
-        ui.myul.style.left = x + 'px';
-        ui.myul.style.top = y + 'px';
+        NS.placeMenu(ui.myul, x, y); // 自动避让视口（太靠右 / 太靠下时翻到光标左侧 / 上方）
         ui.nameInput.focus();
     }
 

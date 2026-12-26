@@ -111,9 +111,7 @@
         // 编辑菜单 / 背景菜单 / 引擎菜单 / 弹窗内部右键：忽略
         if (e.target.closest && e.target.closest('#myul, #bgChangeMenu, #engineMenu, #engineForm')) return;
         NS.closeAllMenus(); // 打开背景菜单前关闭其他浮层
-        ui.bgChangeMenu.style.display = 'block';
-        ui.bgChangeMenu.style.left = e.pageX + 'px';
-        ui.bgChangeMenu.style.top = e.pageY + 'px';
+        NS.placeMenu(ui.bgChangeMenu, e.pageX, e.pageY); // 自动避让视口
     });
 
     /* ================= 初始化 ================= */
