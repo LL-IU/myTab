@@ -5,6 +5,7 @@
  * 81-106 名称  108-133 本地图标文件名  135-160 文字图标颜色
  * -1 背景  -2 显隐链接  -3 时间颜色  -4 链接颜色  -5 自定义引擎  -6 当前引擎
  * -7 WebDAV 配置  -8 上次同步时间（不属于备份数据，clearAll / 导入备份不清除）
+ * -9 自动聚焦搜索框  -10 界面动效（1=开 0=关，空=跟随系统）
  */
 (function (NS) {
     'use strict';
@@ -71,6 +72,12 @@
         setWebdav: (c) => set(-7, JSON.stringify(c)),
         getLastSync: () => get(-8),
         setLastSync: (v) => set(-8, String(v)),
+
+        /* ---- 界面偏好（v3.7，空值 = 默认行为） ---- */
+        getAutoFocus: () => get(-9),
+        setAutoFocus: (v) => write(-9, v),
+        getMotion: () => get(-10),
+        setMotion: (v) => write(-10, v),
 
         /* ---- 数据管理 ---- */
         // 清空全部已知键位（导入前调用）

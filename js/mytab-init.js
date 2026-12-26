@@ -120,6 +120,10 @@
     NS.bg.applyHideLink();
     NS.bg.applyTimeColor();
     NS.bg.applyLinkColor();
+    NS.bg.applyMotion();            // 界面动效开关（可覆盖系统的 reduced-motion）
+    NS.bg.applyAutoFocusState();
     NS.search.applyEngine(); // 恢复上次选择的搜索引擎
-    ui.sbtn.focus();  // 进入页面自动聚焦搜索框
+    if (NS.storage.getAutoFocus() !== '0') {
+        ui.sbtn.focus();  // 进入页面自动聚焦搜索框（右键菜单「自动聚焦搜索框」可关）
+    }
 })(window.MyTab = window.MyTab || {});

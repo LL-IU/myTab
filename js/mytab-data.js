@@ -35,7 +35,9 @@
                 timeColor: storage.getTimeColor() || '0',
                 linkColor: storage.getLinkColor() || '1',
                 customEngine: storage.getCustomEngine(),
-                engineIndex: storage.getEngineIndex()
+                engineIndex: storage.getEngineIndex(),
+                autoFocus: storage.getAutoFocus() || '1',
+                motion: storage.getMotion() || ''
             }
         };
     }
@@ -90,13 +92,17 @@
         storage.setLinkColor(s.linkColor !== undefined ? s.linkColor : '1');
         if (s.customEngine) storage.setCustomEngine(s.customEngine);
         storage.setEngineIndex(typeof s.engineIndex === 'number' ? s.engineIndex : 0);
+        if (s.autoFocus !== undefined) storage.setAutoFocus(s.autoFocus);
+        if (s.motion !== undefined) storage.setMotion(s.motion);
 
-        // 刷新界面（链接 / 背景 / 颜色 / 显隐 / 搜索引擎）
+        // 刷新界面（链接 / 背景 / 颜色 / 显隐 / 搜索引擎 / 动效开关）
         NS.links.reload();
         NS.bg.reload();
         NS.bg.applyHideLink();
         NS.bg.applyTimeColor();
         NS.bg.applyLinkColor();
+        NS.bg.applyMotion();
+        NS.bg.applyAutoFocusState();
         NS.search.applyEngine();
     }
 

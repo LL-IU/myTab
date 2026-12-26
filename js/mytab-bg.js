@@ -105,6 +105,47 @@
         }
     });
 
+    /* ================= 界面动效 / 自动聚焦开关（v3.7） ================= */
+    // 系统「减少动态」偏好（Windows：设置 → 辅助功能 → 视觉效果 → 动画效果 关闭 时为 true）
+    function prefersReducedMotion() {
+        return typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    // 当前是否启用动效：页面内开关优先；未设置时跟随系统
+    function motionEnabled() {
+        const saved = storage.getMotion();
+        if (saved === '1') return true;
+        if (saved === '0') return false;
+        return !prefersReducedMotion();
+    }
+
+    // html.motion-on / motion-off 让 CSS 覆盖系统的 prefers-reduced-motion 规则
+    function applyMotion() {
+        const saved = storage.getMotion();
+        const root = document.documentElement;
+        root.classList.toggle('motion-on', saved === '1');
+        root.classList.toggle('motion-off', saved === '0');
+        ui.motionState.textContent = motionEnabled() ? '开' : '关';
+        ui.motionToggle.setAttribute('aria-pressed', motionEnabled() ? 'true' : 'false');
+    }
+
+    function applyAutoFocusState() {
+        const on = storage.getAutoFocus() !== '0'; // 默认开
+        ui.autoFocusState.textContent = on ? '开' : '关';
+        ui.autoFocusToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    ui.motionToggle.addEventListener('click', () => {
+        storage.setMotion(motionEnabled() ? '0' : '1');
+        applyMotion();
+    });
+
+    ui.autoFocusToggle.addEventListener('click', () => {
+        storage.setAutoFocus(storage.getAutoFocus() !== '0' ? '0' : '1');
+        applyAutoFocusState();
+    });
+
     /* ================= 数据导入 / 导出（右键菜单项） ================= */
     ui.bgExport.addEventListener('click', () => NS.data.exportData());
     ui.bgImport.addEventListener('click', () => ui.bgImportFile.click());
@@ -126,6 +167,8 @@
         applyHideLink,
         applyTimeColor,
         applyLinkColor,
+        applyMotion,
+        applyAutoFocusState,
         reload: restoreBg
     };
 })(window.MyTab = window.MyTab || {});
